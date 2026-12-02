@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>New Webpage from Button</title>
+</head>
+<body>
+
+<button type="button" id="openBtn">Click Here</button>
+
+<script>
+document.getElementById('openBtn').addEventListener('click', function () {
+
+const html = `
+  
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Second Webpage</title>
+  <style>
+    body {padding: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Welcome</h1>
+  <p>I am second webpage.</p>
+  <p>This is another line.</p>
+  <p>And this is a third line.</p>
+</body>
+</html>
+
+`;
+
+  const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+
+  const isMobile =
+    /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) ||
+    (window.matchMedia('(pointer: coarse)').matches && screen.width < 900);
+
+  if (isMobile) {
+    window.open(url, '_blank');
+    return;
+  }
+
+  const gap = 96;
+  const chrome = 90;
+  const screenLeft = screen.availLeft || 0;
+  const screenTop = screen.availTop || 0;
+
+  const left = screenLeft + gap;
+  const top = screenTop + gap;
+  const width = screen.availWidth - gap * 2;
+  const height = screen.availHeight - gap * 2 - chrome;
+
+  window.open(
+    url,
+    '_blank',
+    `popup=yes,width=${width},height=${height},left=${left},top=${top}`
+  );
+});
+</script>
+
+</body>
+</html>
+
+
+<!-- Self-Contained Webpage from a Button Click -->
+<!-- developed by Tawhidur Rahman Dear, https://www.tawhidurrahmandear.com -->
+<!-- Live Preview available at https://www.devilhunter.net/p/self-contained-webpage.html -->
+
